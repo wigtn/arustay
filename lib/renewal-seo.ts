@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./constants";
+import { BUSINESS, EMAIL, INSTAGRAM_URL, OTA_URLS, SITE_URL } from "./constants";
 import { routing } from "@/i18n/routing";
-import { asLocale, text } from "./renewal-copy";
-import { localizedPath, stayPath, value, type Stay, type Room } from "./stays";
+import { asLocale, getCopy, text } from "./renewal-copy";
+import {
+  localizedPath,
+  roomPath,
+  stayPath,
+  value,
+  type Stay,
+  type Room,
+} from "./stays";
 
 const ogLocales = { en: "en_US", ko: "ko_KR", ja: "ja_JP", zh: "zh_CN" };
 const city = text("Seoul", "서울", "ソウル", "首尔");
@@ -96,25 +103,163 @@ export function pageMetadata(
   };
 }
 
+const brand = text("ARU STAY", "아루스테이", "ARU STAY", "ARU STAY");
+const abs = (path: string) => `${SITE_URL}${path}`;
+// Listing URLs without tracking parameters, for sameAs.
+const cleanUrl = (href: string) => {
+  const url = new URL(href);
+  return `${url.origin}${url.pathname}`;
+};
+const feature = (name: string) => ({
+  "@type": "LocationFeatureSpecification",
+  name,
+  value: true,
+});
+const defaultAmenities = ["wifi", "aircon", "tv", "privateBath", "hairdryer"] as const;
+export const faqKeys = ["Benefit", "Times", "Late", "Luggage", "Choose"] as const;
+
+/** Organization + WebSite. The WebSite names are what search engines use as the site name. */
+export function siteData(locale: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: BUSINESS.name,
+        alternateName: BUSINESS.alternateNames,
+        url: SITE_URL,
+        logo: abs("/icon.png"),
+        email: EMAIL,
+        telephone: BUSINESS.telephone,
+        sameAs: [INSTAGRAM_URL],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "reservations",
+          telephone: BUSINESS.telephone,
+          email: EMAIL,
+          availableLanguage: ["en", "ko", "ja", "zh"],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: BUSINESS.name,
+        alternateName: BUSINESS.alternateNames,
+        url: SITE_URL,
+        inLanguage: locale,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+}
+
+function roomNode(stay: Stay, room: Room, locale: string) {
+  const c = getCopy(locale);
+  const amenities = room.amenities ?? defaultAmenities;
+  return {
+    "@type": "HotelRoom",
+    "@id": `${abs(roomPath(stay, room))}#room`,
+    name: value(room.name, locale),
+    description: value(room.description, locale),
+    url: abs(localizedPath(roomPath(stay, room), locale)),
+    image: room.images.map((image) => abs(shareImage(image))),
+    ...(room.capacity
+      ? { occupancy: { "@type": "QuantitativeValue", maxValue: room.capacity } }
+      : {}),
+    ...(room.size
+      ? { floorSize: { "@type": "QuantitativeValue", value: room.size, unitCode: "MTK" } }
+      : {}),
+    ...(room.beds ? { bed: value(room.beds, locale) } : {}),
+    amenityFeature: [
+      ...amenities.map((key) => feature(c[key])),
+      ...(room.bathtub ? [feature(c.bathtub)] : []),
+    ],
+  };
+}
+
 export function lodgingData(stay: Stay, locale: string) {
   if (stay.draft || !stay.address || !stay.coordinates) return null;
+  const c = getCopy(locale);
+  const images = [
+    ...(stay.image ? [stay.image] : []),
+    ...(stay.images ?? []),
+    ...stay.rooms.filter((room) => !room.draft).flatMap((room) => room.images.slice(0, 2)),
+  ];
+  // Phone, price range and booking-site listings are recorded for the Wangsimni stay.
+  const wangsimni = stay.id === "wangsimni";
   return {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
-    "@id": `${SITE_URL}${stayPath(stay)}#lodging`,
+    "@id": `${abs(stayPath(stay))}#lodging`,
     name: `ARU STAY ${value(stay.name, locale)}`,
-    description: value(stay.introduction, locale),
-    url: `${SITE_URL}${localizedPath(stayPath(stay), locale)}`,
-    image: stay.image ? `${SITE_URL}${stay.image}` : undefined,
+    alternateName: [
+      `${value(brand, "ko")} ${value(stay.name, "ko")}`,
+      `ARU STAY ${value(stay.name, "en")}`,
+    ],
+    description: `${value(stay.introduction, locale)} ${value(stay.transport, locale)}`,
+    url: abs(localizedPath(stayPath(stay), locale)),
+    image: [...new Set(images)].map((image) => abs(shareImage(image))),
+    email: EMAIL,
+    ...(wangsimni
+      ? {
+          telephone: BUSINESS.telephone,
+          priceRange: BUSINESS.priceRange,
+          sameAs: Object.values(OTA_URLS).map(cleanUrl),
+        }
+      : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: value(stay.address, locale),
-      addressLocality: "Seoul",
+      addressLocality: value(city, locale),
       addressCountry: "KR",
     },
     geo: { "@type": "GeoCoordinates", ...stay.coordinates },
+    ...(stay.maps ? { hasMap: stay.maps.google } : {}),
     checkinTime: stay.checkin,
     checkoutTime: stay.checkout,
+    amenityFeature: stay.facilities.map((key) => feature(c[key])),
+    containsPlace: stay.rooms
+      .filter((room) => !room.draft)
+      .map((room) => roomNode(stay, room, locale)),
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+export function roomData(stay: Stay, room: Room, locale: string) {
+  if (stay.draft || room.draft) return null;
+  return {
+    "@context": "https://schema.org",
+    ...roomNode(stay, room, locale),
+    containedInPlace: { "@id": `${abs(stayPath(stay))}#lodging` },
+  };
+}
+
+/** Breadcrumb trail: home, then each [name, path] pair. */
+export function breadcrumbData(locale: string, trail: [string, string][]) {
+  const items: [string, string][] = [["ARU STAY", "/"], ...trail];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: abs(localizedPath(path, locale)),
+    })),
+  };
+}
+
+export function faqData(locale: string) {
+  const c = getCopy(locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: faqKeys.map((key) => ({
+      "@type": "Question",
+      name: c[`faq${key}`],
+      acceptedAnswer: { "@type": "Answer", text: c[`faq${key}Answer`] },
+    })),
   };
 }

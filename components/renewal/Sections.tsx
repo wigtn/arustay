@@ -18,7 +18,9 @@ import {
   type FacilityId,
 } from "@/lib/stays";
 import { getCopy, type Copy } from "@/lib/renewal-copy";
+import { faqData, faqKeys } from "@/lib/renewal-seo";
 import { BookingButton } from "./BookingProvider";
+import JsonLd from "./JsonLd";
 import StayImage from "./StayImage";
 import LocationGallery from "./LocationGallery";
 
@@ -322,9 +324,10 @@ export function GuestNotes({ locale }: { locale: string }) {
 
 export function Faq({ locale }: { locale: string }) {
   const c = getCopy(locale);
-  const keys = ["Benefit", "Times", "Late", "Luggage", "Choose"] as const;
+  const keys = faqKeys;
   return (
     <section id="faq" className="section-shell">
+      <JsonLd data={faqData(locale)} />
       <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
         <div>
           <p className="eyebrow">FAQ</p>

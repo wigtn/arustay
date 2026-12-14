@@ -5,7 +5,13 @@ import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { activeStays, getStay, stayPath, value } from "@/lib/stays";
 import { getCopy } from "@/lib/renewal-copy";
-import { lodgingData, pageMetadata, staySearchCopy } from "@/lib/renewal-seo";
+import {
+  breadcrumbData,
+  lodgingData,
+  pageMetadata,
+  staySearchCopy,
+} from "@/lib/renewal-seo";
+import JsonLd from "@/components/renewal/JsonLd";
 import { BookingButton } from "@/components/renewal/BookingProvider";
 import StayImage from "@/components/renewal/StayImage";
 import LocationGallery from "@/components/renewal/LocationGallery";
@@ -167,14 +173,12 @@ export default async function LocationPage({ params }: Props) {
       </section>
       <Faq locale={locale} />
       <FinalBooking locale={locale} stay={stay} />
-      {structured ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structured).replace(/</g, "\\u003c"),
-          }}
-        />
-      ) : null}
+      <JsonLd data={structured} />
+      <JsonLd
+        data={breadcrumbData(locale, [
+          [`ARU STAY ${value(stay.name, locale)}`, stayPath(stay)],
+        ])}
+      />
     </>
   );
 }

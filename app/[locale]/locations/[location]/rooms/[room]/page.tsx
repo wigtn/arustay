@@ -12,7 +12,13 @@ import {
   value,
 } from "@/lib/stays";
 import { getCopy } from "@/lib/renewal-copy";
-import { pageMetadata, roomSearchTitle } from "@/lib/renewal-seo";
+import {
+  breadcrumbData,
+  pageMetadata,
+  roomData,
+  roomSearchTitle,
+} from "@/lib/renewal-seo";
+import JsonLd from "@/components/renewal/JsonLd";
 import { BookingButton } from "@/components/renewal/BookingProvider";
 import { FinalBooking } from "@/components/renewal/Sections";
 import RoomGallery from "@/components/renewal/RoomGallery";
@@ -134,6 +140,13 @@ export default async function RoomPage({ params }: Props) {
         </div>
       </section>
       <FinalBooking locale={locale} stay={stay} />
+      <JsonLd data={roomData(stay, room, locale)} />
+      <JsonLd
+        data={breadcrumbData(locale, [
+          [`ARU STAY ${value(stay.name, locale)}`, stayPath(stay)],
+          [value(room.name, locale), roomPath(stay, room)],
+        ])}
+      />
       <MobileBooking key={`${stay.id}/${room.slug}/${locale}`} stayId={stay.id} roomName={value(room.name, locale)} />
     </>
   );
