@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import createIntlMiddleware from 'next-intl/middleware';
 import { createServerClient } from '@supabase/ssr';
 import { routing } from './i18n/routing';
+import { isKnownPath, splitLocale } from './lib/known-routes';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -57,9 +58,24 @@ export default async function proxy(request: NextRequest) {
     return adminProxy(request);
   }
 
+  // Old pages from the previous site (still listed in search results) and
+  // any other unknown URL: send visitors to the home page permanently, so
+  // search engines replace the stale listing instead of showing a 404.
+  const { locale, segments } = splitLocale(pathname);
+  if (!isKnownPath(segments)) {
+    const url = request.nextUrl.clone();
+    url.pathname = locale && locale !== routing.defaultLocale ? `/${locale}` : '/';
+    url.search = '';
+    return NextResponse.redirect(url, 301);
+  }
+
   return intlMiddleware(request);
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  matcher: [
+    '/((?!api|_next|_vercel|.*\\..*).*)',
+    // Old-site page URLs such as /index.html, /room.php
+    '/(.*\\.(?:html?|php|asp|aspx|jsp))',
+  ],
 };

@@ -3,16 +3,21 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { activeStays, getStay, stayPath, value } from "@/lib/stays";
+import { activeStays, galleryImages, getStay, stayPath, value } from "@/lib/stays";
 import { getCopy } from "@/lib/renewal-copy";
-import { lodgingData, pageMetadata, staySearchCopy } from "@/lib/renewal-seo";
+import {
+  breadcrumbData,
+  lodgingData,
+  pageMetadata,
+  staySearchCopy,
+} from "@/lib/renewal-seo";
+import JsonLd from "@/components/renewal/JsonLd";
 import { BookingButton } from "@/components/renewal/BookingProvider";
-import StayImage from "@/components/renewal/StayImage";
 import LocationGallery from "@/components/renewal/LocationGallery";
 import {
   Benefit,
   RoomGrid,
-  Facilities,
+  StayServices,
   Faq,
   FinalBooking,
   SectionHeading,
@@ -64,21 +69,13 @@ export default async function LocationPage({ params }: Props) {
             </ul>
             <BookingButton stayId={stay.id} className="mt-8" />
           </div>
-          {stay.images?.length ? (
-            <LocationGallery
-              images={stay.images}
-              name={`ARU STAY ${value(stay.name, locale)}`}
-              locale={locale}
-              className="aspect-[4/3] rounded-xl"
-              priority
-            />
-          ) : <StayImage
-            src={stay.image}
-            alt={`ARU STAY ${value(stay.name, locale)}`}
+          <LocationGallery
+            images={galleryImages(stay)}
+            name={`ARU STAY ${value(stay.name, locale)}`}
             locale={locale}
             className="aspect-[4/3] rounded-xl"
             priority
-          />}
+          />
         </div>
       </section>
       <Benefit locale={locale} />
@@ -91,10 +88,8 @@ export default async function LocationPage({ params }: Props) {
         <div className="mt-10">
           <RoomGrid stay={stay} locale={locale} />
         </div>
+        <StayServices stay={stay} locale={locale} level={3} />
       </section>
-      <div className="bg-sand-100/50">
-        <Facilities locale={locale} items={stay.facilities} />
-      </div>
       <section id="arrival" className="section-shell">
         <SectionHeading label={c.policies} title={c.arrival} />
         <div className="mt-10 grid sm:grid-cols-2 gap-5">
@@ -167,14 +162,12 @@ export default async function LocationPage({ params }: Props) {
       </section>
       <Faq locale={locale} />
       <FinalBooking locale={locale} stay={stay} />
-      {structured ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structured).replace(/</g, "\\u003c"),
-          }}
-        />
-      ) : null}
+      <JsonLd data={structured} />
+      <JsonLd
+        data={breadcrumbData(locale, [
+          [`ARU STAY ${value(stay.name, locale)}`, stayPath(stay)],
+        ])}
+      />
     </>
   );
 }

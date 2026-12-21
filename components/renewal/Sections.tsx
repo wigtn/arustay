@@ -4,21 +4,29 @@ import {
   WashingMachine,
   Luggage,
   Wifi,
-  GlassWater,
+  CookingPot,
+  ArrowUpDown,
+  HandHelping,
   KeyRound,
+  BookOpen,
+  ArrowUpRight,
   Plus,
+  type LucideIcon,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import {
   activeStays,
   stayPath,
   roomPath,
+  galleryImages,
   value,
   type Stay,
   type FacilityId,
 } from "@/lib/stays";
-import { getCopy, type Copy } from "@/lib/renewal-copy";
+import { getCopy } from "@/lib/renewal-copy";
+import { faqData, faqKeys } from "@/lib/renewal-seo";
 import { BookingButton } from "./BookingProvider";
+import JsonLd from "./JsonLd";
 import StayImage from "./StayImage";
 import LocationGallery from "./LocationGallery";
 
@@ -93,26 +101,12 @@ export function Locations({ locale }: { locale: string }) {
       <div className="mt-12 grid gap-12 md:gap-10 md:grid-cols-2">
         {activeStays.map((stay, index) => (
           <article key={stay.id} className="stay-card">
-            {stay.images?.length ? (
-              <LocationGallery
-                images={stay.images}
-                name={`ARU STAY ${value(stay.name, locale)}`}
-                locale={locale}
-                href={stayPath(stay)}
-              />
-            ) : <Link
+            <LocationGallery
+              images={galleryImages(stay)}
+              name={`ARU STAY ${value(stay.name, locale)}`}
+              locale={locale}
               href={stayPath(stay)}
-              aria-label={`ARU STAY ${value(stay.name, locale)}`}
-              className="stay-photo block overflow-hidden"
-            >
-              <StayImage
-                src={stay.image}
-                alt={`ARU STAY ${value(stay.name, locale)}`}
-                locale={locale}
-                className="aspect-[3/2]"
-                reveal
-              />
-            </Link>}
+            />
             <div className="pt-6 flex flex-1 flex-col">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-2xl sm:text-3xl font-bold">
@@ -187,7 +181,7 @@ export function RoomGrid({ stay, locale, reveal = false }: {
             <h3 className="mt-3 text-xl font-bold">
               {value(room.name, locale)}
             </h3>
-            <p className="mt-3 text-sm text-ink-soft min-h-12">
+            <p className="mt-3 flex-1 text-sm text-ink-soft min-h-12">
               {room.capacity
                 ? `${c.guests} ${room.capacity} · ${room.size} m²`
                 : c.roomPending}
@@ -196,8 +190,12 @@ export function RoomGrid({ stay, locale, reveal = false }: {
                   <br />
                   {value(room.beds, locale)}
                 </>
-              ) : room.bathtub ? (
-                ` · ${c.bathtub}`
+              ) : null}
+              {room.bathtub ? (
+                <>
+                  <br />
+                  {c.bathtub}
+                </>
               ) : null}
             </p>
             <Link
@@ -224,7 +222,7 @@ export function RoomsPreview({ locale }: { locale: string }) {
           title={c.roomsTitle}
           body={c.roomsBody}
         />
-        <div className="mt-12 space-y-16">
+        <div className="mt-12 space-y-20 sm:space-y-24">
           {activeStays.map((stay) => (
             <div key={stay.id}>
               <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -237,6 +235,7 @@ export function RoomsPreview({ locale }: { locale: string }) {
                 </Link>
               </div>
               <RoomGrid stay={stay} locale={locale} reveal />
+              <StayServices stay={stay} locale={locale} level={4} />
             </div>
           ))}
         </div>
@@ -245,52 +244,70 @@ export function RoomsPreview({ locale }: { locale: string }) {
   );
 }
 
-const facilityIcons = {
+const facilityIcons: Record<FacilityId, LucideIcon> = {
   lounge: Armchair,
+  kitchen: CookingPot,
   laundry: WashingMachine,
   luggage: Luggage,
   wifi: Wifi,
-  water: GlassWater,
-  selfCheckin: KeyRound,
+  elevator: ArrowUpDown,
+  luggageHelp: HandHelping,
+  express: KeyRound,
 };
-export function Facilities({
-  locale,
-  items = Object.keys(facilityIcons) as FacilityId[],
-}: {
+
+/** Facilities and the guest guide banner, placed right under a branch's rooms. */
+export function StayServices({ stay, locale, level }: {
+  stay: Stay;
   locale: string;
-  items?: FacilityId[];
+  level: 3 | 4;
 }) {
   const c = getCopy(locale);
+  const Title = `h${level}` as "h3" | "h4";
+  const ItemTitle = `h${level + 1}` as "h4" | "h5";
   return (
-    <section id="facilities" className="section-shell">
-      <SectionHeading
-        label={c.facilities}
-        title={c.essentialsTitle}
-        body={c.essentialsBody}
-      />
-      {items.length ? (
-        <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((key) => {
-            const Icon = facilityIcons[key];
+    <>
+      <div className="mt-14">
+        <Title className="font-serif text-xl font-bold">
+          {c.essentialsTitle}
+        </Title>
+        <div className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {stay.facilities.map((item) => {
+            const Icon = facilityIcons[item.id];
             return (
-              <article key={key} className="facility-row">
+              <article key={item.id} className="facility-row">
                 <Icon size={23} strokeWidth={1.5} aria-hidden />
                 <div>
-                  <h3 className="font-medium">{c[key]}</h3>
+                  <ItemTitle className="font-serif font-medium">
+                    {value(item.name, locale)}
+                  </ItemTitle>
                   <p className="mt-2 text-sm text-ink-soft leading-relaxed">
-                    {c[`${key}Body` as keyof Copy]}
+                    {value(item.body, locale)}
                   </p>
                 </div>
               </article>
             );
           })}
         </div>
-      ) : (
-        <p className="mt-10 rounded-xl border border-dashed border-sand-300 p-8 text-ink-soft">
-          {c.contentPending}
-        </p>
-      )}
-    </section>
+      </div>
+      <div className="guest-guide">
+        <div className="guest-guide-copy">
+          <BookOpen size={32} strokeWidth={1.5} aria-hidden />
+          <div>
+            <p className="guest-guide-title">{c.guideTitle}</p>
+            <p className="guest-guide-body">{c.guideBody}</p>
+          </div>
+        </div>
+        <a
+          href={stay.guestGuideUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="aru-button"
+        >
+          {c.guideButton.replace("{location}", value(stay.name, locale))}
+          <ArrowUpRight size={17} aria-hidden />
+        </a>
+      </div>
+    </>
   );
 }
 
@@ -322,9 +339,10 @@ export function GuestNotes({ locale }: { locale: string }) {
 
 export function Faq({ locale }: { locale: string }) {
   const c = getCopy(locale);
-  const keys = ["Benefit", "Times", "Late", "Luggage", "Choose"] as const;
+  const keys = faqKeys;
   return (
     <section id="faq" className="section-shell">
+      <JsonLd data={faqData(locale)} />
       <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
         <div>
           <p className="eyebrow">FAQ</p>

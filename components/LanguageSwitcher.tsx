@@ -44,7 +44,11 @@ export default function LanguageSwitcher({
   if (compact)
     return (
       <div className="language-select">
-        <Globe2 size={16} className="language-globe" aria-hidden />
+        <Globe2 size={16} aria-hidden />
+        <span aria-hidden lang={locale}>
+          {LOCALE_LABELS[locale as Locale]}
+        </span>
+        <ChevronDown size={13} aria-hidden />
         <select
           value={locale}
           onChange={(event) => onSelect(event.target.value as Locale)}
@@ -57,7 +61,6 @@ export default function LanguageSwitcher({
             </option>
           ))}
         </select>
-        <ChevronDown size={13} className="language-chevron" aria-hidden />
       </div>
     );
 

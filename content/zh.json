@@ -281,23 +281,19 @@
       "heading": "商户信息",
       "name": {
         "label": "商号",
-        "value": "ARU STAY"
+        "value": "ARU STAY Co., Ltd."
       },
       "registration": {
         "label": "韩国营业登记号码",
-        "value": "848-12-03120"
+        "value": "463-81-04002"
       },
       "representative": {
         "label": "代表人",
-        "value": "Seongmin Jang"
+        "value": "Sungmin Jang"
       },
       "address": {
         "label": "营业地址",
         "value": "韩国首尔特别市城东区往十里路22街18号"
-      },
-      "phone": {
-        "label": "电话号码",
-        "value": "+82-2-2297-4563"
       }
     }
   }

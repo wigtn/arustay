@@ -9,7 +9,6 @@ import {
   Benefit,
   Locations,
   RoomsPreview,
-  Facilities,
   GuestNotes,
   Faq,
   FinalBooking,
@@ -59,7 +58,6 @@ export default async function HomePage({ params }: Props) {
       <Locations locale={locale} />
       <About />
       <RoomsPreview locale={locale} />
-      <Facilities locale={locale} />
       <GuestNotes locale={locale} />
       <Faq locale={locale} />
       <FinalBooking locale={locale} />

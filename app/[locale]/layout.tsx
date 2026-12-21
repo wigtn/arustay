@@ -5,7 +5,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
-import { SITE_URL, EMAIL, INSTAGRAM_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
+import { siteData } from "@/lib/renewal-seo";
+import JsonLd from "@/components/renewal/JsonLd";
 import { BookingProvider } from "@/components/renewal/BookingProvider";
 import SiteHeader from "@/components/renewal/SiteHeader";
 import Footer from "@/components/renewal/Footer";
@@ -83,16 +85,6 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
-    name: "ARU STAY",
-    url: SITE_URL,
-    email: EMAIL,
-    sameAs: [INSTAGRAM_URL],
-    logo: `${SITE_URL}/icon.png`,
-  };
   return (
     <html lang={locale} className={`${displayLatin.variable} ${displayKorean.variable}`}>
       <body className="renewal-site">
@@ -109,12 +101,7 @@ export default async function LocaleLayout({
           </BookingProvider>
         </NextIntlClientProvider>
         <Analytics />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={siteData(locale)} />
       </body>
     </html>
   );

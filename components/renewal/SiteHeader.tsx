@@ -25,7 +25,6 @@ export default function SiteHeader() {
     ["locations", c.locations],
     ["about", c.about],
     ["rooms", c.rooms],
-    ["facilities", c.facilities],
     ["guest-notes", c.notes],
     ["faq", c.faq],
     ["contact", c.contact],
@@ -41,6 +40,25 @@ export default function SiteHeader() {
             href="/"
             aria-label={`ARU STAY — ${c.home}`}
             className="site-brand"
+            onClick={(event) => {
+              // Already home: the link alone would do nothing, so go back to the top.
+              // Leave new-tab and new-window clicks to the browser.
+              if (
+                pathname !== "/" ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return;
+              event.preventDefault();
+              window.history.replaceState(
+                null,
+                "",
+                window.location.pathname + window.location.search,
+              );
+              window.scrollTo({ top: 0 });
+            }}
           >
             <Image
               src="/images/aru-stay-logo.png"

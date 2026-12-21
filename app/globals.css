@@ -12,6 +12,14 @@
     "Hiragino Kaku Gothic ProN", "Microsoft YaHei", sans-serif;
 }
 
+/* Traditional Chinese needs its own glyph shapes, not the Japanese/Simplified ones. */
+html[lang="zh-Hant"] {
+  --font-serif: var(--font-display-latin), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+    "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--site-header-height) + 24px);
@@ -69,7 +77,7 @@ body {
 }
 
 html[lang="ja"] body,
-html[lang="zh"] body {
+html[lang|="zh"] body {
   word-break: normal;
 }
 
@@ -195,38 +203,60 @@ html[lang="zh"] body {
 }
 .language-select {
   position: relative;
-}
-.language-select select {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 44px;
-  width: 104px;
-  padding: 0 23px 0 28px;
+  padding-inline: 4px;
+  border-radius: 3px;
   font-size: 13px;
   color: #6b4b3e;
+  white-space: nowrap;
+}
+/* The visible label sizes the control; the real select sits invisibly on top. */
+.language-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
   cursor: pointer;
 }
 .language-select select:disabled {
   cursor: wait;
+}
+.language-select:has(select:disabled) {
   opacity: 0.6;
+}
+.language-select:has(select:focus-visible) {
+  outline: 3px solid #6b4b3e;
+  outline-offset: 5px;
 }
 .language-select option {
   background: #f2ece3;
   color: #6b4b3e;
 }
 .language-select svg {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
+  flex-shrink: 0;
 }
-.language-globe {
-  left: 4px;
+.gallery-swipe {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.language-chevron {
-  right: 4px;
+.gallery-photo[data-fade] {
+  transition: opacity 420ms cubic-bezier(0.33, 0, 0.67, 1);
+}
+.gallery-photo[data-fade="pending"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-photo[data-fade] {
+    transition: none;
+  }
 }
 @media (min-width: 1280px) {
   :root {
@@ -570,6 +600,43 @@ a:hover .room-photo img {
   flex-shrink: 0;
   margin-top: 1px;
 }
+.guest-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  margin-top: 32px;
+  padding: 32px 36px;
+  background: #eadfcc;
+  color: #6b4b3e;
+  border-radius: 4px;
+}
+.guest-guide-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+.guest-guide-copy > svg {
+  flex-shrink: 0;
+}
+.guest-guide-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.guest-guide-body {
+  margin-top: 8px;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.guest-guide .aru-button {
+  flex-shrink: 0;
+  min-height: 52px;
+  color: #ffffff;
+}
 .guest-notes-section {
   background: #6b4b3e;
   color: #f2ece3;
@@ -806,6 +873,19 @@ a:hover .room-photo img {
   .guest-note {
     gap: 16px;
     padding-top: 24px;
+  }
+  .guest-guide {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+  }
+  .guest-guide-copy {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .guest-guide .aru-button {
+    width: 100%;
+    flex-shrink: 1;
   }
   .final-booking-inner {
     align-items: flex-start;

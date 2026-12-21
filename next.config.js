@@ -12,6 +12,17 @@ const supabaseHost = (() => {
 })();
 
 const nextConfig = {
+  // One address for the site: www always moves to arustay.com.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.arustay.com' }],
+        destination: 'https://arustay.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },

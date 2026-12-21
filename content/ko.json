@@ -281,11 +281,11 @@
       "heading": "사업자 정보",
       "name": {
         "label": "상호명",
-        "value": "아루스테이"
+        "value": "ARU STAY Co., Ltd."
       },
       "registration": {
         "label": "사업자등록번호",
-        "value": "848-12-03120"
+        "value": "463-81-04002"
       },
       "representative": {
         "label": "대표자명",
@@ -294,10 +294,6 @@
       "address": {
         "label": "사업장주소지",
         "value": "서울특별시 성동구 왕십리로22길 18"
-      },
-      "phone": {
-        "label": "전화번호",
-        "value": "+82-2-2297-4563"
       }
     }
   }
