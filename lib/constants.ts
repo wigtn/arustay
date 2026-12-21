@@ -27,8 +27,15 @@ export const NAVER_MAP_URL = 'https://naver.me/GntGYVbf';
 export const GOOGLE_MAPS_EMBED_SRC =
   'https://www.google.com/maps?q=ARU+STAY,+Wangsimni,+Seoul&ll=37.5635136,127.0351235&z=17&output=embed';
 
-export const SITE_URL =
-  (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arustay.com').replace(/\/+$/, '');
+// The one public address. next.config.js reads the same variable and sends the
+// other www/non-www form here, so these URLs are never a redirect's source.
+export const SITE_URL = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '').origin;
+  } catch {
+    return 'https://arustay.com';
+  }
+})();
 
 export const CREW = {
   name: 'WIGTN',

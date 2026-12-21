@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import createIntlMiddleware from 'next-intl/middleware';
 import { createServerClient } from '@supabase/ssr';
 import { routing } from './i18n/routing';
-import { isKnownPath, splitLocale } from './lib/known-routes';
+import { legacyRedirect } from './lib/known-routes';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -58,13 +58,13 @@ export default async function proxy(request: NextRequest) {
     return adminProxy(request);
   }
 
-  // Old pages from the previous site (still listed in search results) and
-  // any other unknown URL: send visitors to the home page permanently, so
-  // search engines replace the stale listing instead of showing a 404.
-  const { locale, segments } = splitLocale(pathname);
-  if (!isKnownPath(segments)) {
+  // Old-site page files still listed in search results move to the home page
+  // for good. Any other unknown address is left to the router, so it gets a
+  // real 404 instead of looking like a moved page.
+  const home = legacyRedirect(pathname);
+  if (home) {
     const url = request.nextUrl.clone();
-    url.pathname = locale && locale !== routing.defaultLocale ? `/${locale}` : '/';
+    url.pathname = home;
     url.search = '';
     return NextResponse.redirect(url, 301);
   }
