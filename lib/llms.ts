@@ -19,54 +19,59 @@ const languageNames: Record<Locale, string> = {
   en: "English",
   ko: "한국어",
   ja: "日本語",
-  zh: "中文",
+  zh: "简体中文",
+  "zh-Hant": "繁體中文",
 };
 export const llmsPath = (locale: string) =>
   locale === routing.defaultLocale ? "/llms.txt" : `/${locale}/llms.txt`;
 
 const words = {
-  brand: text("ARU STAY (아루스테이)", "아루스테이 (ARU STAY)", "ARU STAY（アルステイ / 아루스테이）", "ARU STAY（阿鲁住宿 / 아루스테이）"),
+  brand: text("ARU STAY (아루스테이)", "아루스테이 (ARU STAY)", "ARU STAY（アルステイ / 아루스테이）", "ARU STAY（阿鲁住宿 / 아루스테이）", "ARU STAY（阿魯住宿 / 아루스테이）"),
   summary: text(
     "ARU STAY (Korean: 아루스테이, Japanese: アルステイ) is a guesthouse in Seoul, South Korea, with private rooms in {locations}. This is the official website: {site}",
     "아루스테이(ARU STAY)는 서울의 게스트하우스로, {locations}에 전용 욕실을 갖춘 개인실을 운영합니다. 공식 홈페이지: {site}",
     "ARU STAY（アルステイ、韓国語：아루스테이）は韓国・ソウルのゲストハウスです。{locations}に専用バスルーム付きの個室があります。公式サイト：{site}",
     "ARU STAY（阿鲁住宿，韩语：아루스테이）是位于韩国首尔的旅宿，在{locations}提供配有独立卫浴的私人客房。官方网站：{site}",
+    "ARU STAY（阿魯住宿，韓語：아루스테이）是位於韓國首爾的旅宿，在{locations}提供配有獨立衛浴的私人客房。官方網站：{site}",
   ),
-  and: text(" and ", ", ", "と", "和"),
-  keyFacts: text("Key facts", "핵심 정보", "基本情報", "基本信息"),
-  type: text("Type", "유형", "種別", "类型"),
+  and: text(" and ", ", ", "と", "和", "和"),
+  keyFacts: text("Key facts", "핵심 정보", "基本情報", "基本信息", "基本資訊"),
+  type: text("Type", "유형", "種別", "类型", "類型"),
   typeValue: text(
     "guesthouse with private rooms and private bathrooms",
     "전용 욕실을 갖춘 개인실 게스트하우스",
     "専用バスルーム付き個室のゲストハウス",
     "提供独立卫浴私人客房的旅宿",
+    "提供獨立衛浴私人客房的旅宿",
   ),
-  city: text("City", "도시", "都市", "城市"),
-  cityValue: text("Seoul, South Korea", "대한민국 서울", "韓国・ソウル", "韩国首尔"),
-  locations: text("Locations", "지점", "ロケーション", "分店"),
-  phone: text("Phone", "전화", "電話", "电话"),
-  email: text("Email", "이메일", "メール", "邮箱"),
-  languages: text("Other languages", "다른 언어", "他の言語", "其他语言"),
-  page: text("Page", "페이지", "ページ", "页面"),
-  coordinates: text("Coordinates", "좌표", "座標", "坐标"),
-  naverMap: text("Naver Map", "네이버 지도", "NAVERマップ", "Naver地图"),
-  from: text("from {time}", "{time}부터", "{time}から", "{time}起"),
+  city: text("City", "도시", "都市", "城市", "城市"),
+  cityValue: text("Seoul, South Korea", "대한민국 서울", "韓国・ソウル", "韩国首尔", "韓國首爾"),
+  locations: text("Locations", "지점", "ロケーション", "分店", "分店"),
+  phone: text("Phone", "전화", "電話", "电话", "電話"),
+  email: text("Email", "이메일", "メール", "邮箱", "電子郵件"),
+  languages: text("Other languages", "다른 언어", "他の言語", "其他语言", "其他語言"),
+  page: text("Page", "페이지", "ページ", "页面", "頁面"),
+  coordinates: text("Coordinates", "좌표", "座標", "坐标", "座標"),
+  naverMap: text("Naver Map", "네이버 지도", "NAVERマップ", "Naver地图", "Naver地圖"),
+  from: text("from {time}", "{time}부터", "{time}から", "{time}起", "{time}起"),
   until: text(
     "by {time} (12:00 noon when booked on the official website)",
     "{time}까지 (공식 홈페이지 예약 시 낮 12:00)",
     "{time}まで（公式サイトからの予約は正午12:00）",
     "{time}前（官网预订可延至中午12:00）",
+    "{time}前（官網預訂可延至中午12:00）",
   ),
-  checkout: text("Check-out", "체크아웃", "チェックアウト", "退房"),
-  highlights: text("Highlights", "특징", "特徴", "特色"),
+  checkout: text("Check-out", "체크아웃", "チェックアウト", "退房", "退房"),
+  highlights: text("Highlights", "특징", "特徴", "特色", "特色"),
   pending: text(
     "Status: address and arrival details are being finalized.",
     "상태: 주소와 체크인 안내는 확정 후 업데이트됩니다.",
     "状況：住所とチェックインのご案内は確定後に更新します。",
     "状态：地址和入住说明将在确认后更新。",
+    "狀態：地址和入住說明將在確認後更新。",
   ),
-  guests: text("up to {n} guest(s)", "최대 {n}명", "定員{n}名", "最多{n}人"),
-  separator: text("; ", ", ", "、", "、"),
+  guests: text("up to {n} guest(s)", "최대 {n}명", "定員{n}名", "最多{n}人", "最多{n}人"),
+  separator: text("; ", ", ", "、", "、", "、"),
 };
 
 function stayBlock(stay: Stay, locale: Locale): string {
@@ -105,8 +110,9 @@ function stayBlock(stay: Stay, locale: Locale): string {
   lines.push(
     `- ${w("highlights")}: ${stay.features.map((item) => value(item, locale)).join(w("separator"))}`,
   );
+  lines.push(`- ${w("email")}: ${stay.email}`);
   if (stay.facilities.length) {
-    lines.push(`- ${c.facilities}: ${stay.facilities.map((key) => c[key]).join(", ")}`);
+    lines.push(`- ${c.facilities}: ${stay.facilities.map((item) => value(item.name, locale)).join(", ")}`);
   }
   if (stay.draft) lines.push(`- ${w("pending")}`);
   const rooms = stay.rooms.filter((room) => !room.draft);

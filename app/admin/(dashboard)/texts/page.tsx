@@ -138,8 +138,6 @@ const KEYS_BY_SECTION: { section: string; label: string; keys: { key: string; la
       { key: 'footer.business.representative.value', label: '대표자명 값' },
       { key: 'footer.business.address.label', label: '사업장주소 레이블' },
       { key: 'footer.business.address.value', label: '사업장주소 값', type: 'textarea' },
-      { key: 'footer.business.phone.label', label: '전화번호 레이블' },
-      { key: 'footer.business.phone.value', label: '전화번호 값' },
     ],
   },
 ];

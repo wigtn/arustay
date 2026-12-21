@@ -75,6 +75,7 @@ export const SEO_KEYWORDS_FALLBACK =
 export const LOCALE_LABELS: Record<string, string> = {
   en: 'EN',
   ja: '日本語',
-  zh: '中文',
+  zh: '简体中文',
+  'zh-Hant': '繁體中文',
   ko: '한국어',
 };

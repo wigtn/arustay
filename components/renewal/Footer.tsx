@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { ArrowUpRight, Instagram, Mail } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { EMAIL, INSTAGRAM_URL, CREW } from "@/lib/constants";
+import { INSTAGRAM_URL, CREW } from "@/lib/constants";
 import { activeStays, stayPath, value } from "@/lib/stays";
 import { getCopy } from "@/lib/renewal-copy";
 
@@ -42,10 +42,20 @@ export default async function Footer({ locale }: { locale: string }) {
               {c.contact}
             </h2>
             <div className="grid gap-3 mt-5">
-              <a className="footer-link" href={`mailto:${EMAIL}`}>
-                <Mail size={17} />
-                {EMAIL}
-              </a>
+              {activeStays.map((stay) => (
+                <div key={stay.id}>
+                  <h3 className="text-sm font-bold">
+                    {value(stay.name, locale)}
+                  </h3>
+                  <a
+                    className="footer-link mt-1"
+                    href={`mailto:${stay.email}`}
+                  >
+                    <Mail size={17} className="shrink-0" />
+                    {stay.email}
+                  </a>
+                </div>
+              ))}
               <a className="footer-link" href={INSTAGRAM_URL}>
                 <Instagram size={17} />
                 Instagram
@@ -74,7 +84,6 @@ export default async function Footer({ locale }: { locale: string }) {
                 "representative",
                 "registration",
                 "address",
-                "phone",
               ] as const
             ).map((key) => (
               <div key={key}>
@@ -85,7 +94,7 @@ export default async function Footer({ locale }: { locale: string }) {
           </dl>
         </details>
         <div className="mt-8 flex flex-wrap justify-between gap-4 text-xs text-sand-100">
-          <p>© {new Date().getFullYear()} ARU STAY</p>
+          <p>© {new Date().getFullYear()} ARU STAY Co., Ltd.</p>
           <a href={CREW.url}>Crafted by {CREW.name} ↗</a>
         </div>
       </div>

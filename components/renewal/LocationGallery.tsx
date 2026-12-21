@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { getCopy } from "@/lib/renewal-copy";
+import { GalleryPhoto, useGallery } from "./gallery";
 import StayImage from "./StayImage";
 
 export default function LocationGallery({
@@ -16,11 +17,24 @@ export default function LocationGallery({
   priority?: boolean;
   className?: string;
 }) {
-  const [index, setIndex] = useState(0);
+  const { index, previous, turn, go, swipe } = useGallery(images.length);
   const id = useId();
   const c = getCopy(locale);
-  const go = (step: number) => setIndex(current => (current + step + images.length) % images.length);
-  const photo = <StayImage src={images[index] ?? null} alt={`${name} — ${index + 1}`} locale={locale} className={className} priority={priority && index === 0} />;
+  const photo = images.length ? (
+    <div className={`relative overflow-hidden bg-sand-100 ${className}`}>
+      <GalleryPhoto
+        images={images}
+        index={index}
+        previous={previous}
+        turn={turn}
+        alt={`${name} — ${index + 1}`}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        priority={priority && index === 0}
+      />
+    </div>
+  ) : (
+    <StayImage src={null} alt={name} locale={locale} className={className} />
+  );
   return (
     <div
       role="group"
@@ -33,8 +47,8 @@ export default function LocationGallery({
         }
       }}
     >
-      <div id={id}>
-        {href ? <Link href={href} aria-label={name} className="block overflow-hidden">{photo}</Link> : photo}
+      <div id={id} className="gallery-swipe" {...(images.length > 1 ? swipe : {})}>
+        {href ? <Link href={href} aria-label={name} draggable={false} className="block overflow-hidden">{photo}</Link> : photo}
       </div>
       {images.length > 1 ? (
         <div className="absolute inset-x-3 bottom-3 flex items-center justify-between pointer-events-none">

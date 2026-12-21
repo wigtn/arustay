@@ -1,0 +1,26 @@
+[
+  {
+    "source": "deluxeDoubleRoom (1).jpg",
+    "output": "/images/revision-12/wangsimni-deluxe-double-1.jpg",
+    "width": 1600,
+    "height": 1200,
+    "originalBytes": 2851458,
+    "bytes": 159892
+  },
+  {
+    "source": "deluxeDoubleRoom (2).jpg",
+    "output": "/images/revision-12/wangsimni-deluxe-double-2.jpg",
+    "width": 1600,
+    "height": 1200,
+    "originalBytes": 3738718,
+    "bytes": 162743
+  },
+  {
+    "source": "deluxeDoubleRoom (3).jpg",
+    "output": "/images/revision-12/wangsimni-deluxe-double-3.jpg",
+    "width": 1600,
+    "height": 1200,
+    "originalBytes": 5431549,
+    "bytes": 180467
+  }
+]

@@ -1,7 +1,6 @@
 import { getRequestConfig } from 'next-intl/server';
-import { routing } from './routing';
+import { routing, type Locale } from './routing';
 import { getMessagesForLocale } from '@/lib/content';
-import type { Locale } from '@/lib/supabase/types';
 
 export default getRequestConfig(async ({ requestLocale }) => {
   let locale = await requestLocale;

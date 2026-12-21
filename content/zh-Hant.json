@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "title": "ARU STAY — Your cozy Seoul base",
+    "description": "ARU STAY（阿魯住宿）位於首爾城東區往十里站步行可達的小型多語言民宿。歡迎長期入住，提供中文溝通，乾淨安靜的客房。前往聖水、東大門、鍾路均十分便利。",
+    "keywords": "ARU STAY, 阿魯住宿, 阿魯酒店, 首爾民宿, 首爾住宿, 首爾旅館, 首爾青年旅舍, 首爾背包客, 首爾便宜酒店, 首爾自由行 住宿, 首爾 hostel, 首爾地鐵站附近住宿, 往十里民宿, 往十里住宿, 首爾長期住宿, 首爾自助入住, 韓國民宿, 韓國旅館, 城東區酒店, 首爾精品酒店, hostel in Seoul",
+    "ogImageAlt": "ARU STAY — 鄰近首爾往十里站的多語言精品民宿"
+  },
+  "nav": {
+    "about": "關於",
+    "rooms": "客房",
+    "longStay": "長期入住",
+    "facilities": "設施",
+    "location": "位置",
+    "guestNotes": "入住須知",
+    "book": "預訂"
+  },
+  "hero": {
+    "eyebrow": "ARU STAY · SEOUL",
+    "title": "首爾日常裡,一處舒心的據點。",
+    "subtitle": "柔和、溫暖、用心照料。住一晚,或住一段時間。",
+    "cta": "諮詢長期入住"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "旅行者經營的旅宿",
+    "body": "我們也熱愛旅行，知道抵達陌生城市時，一間整潔的客房和順利的入住有多讓人安心。經營ARU STAY時，我們始終把這些小事放在心上。希望您探索首爾的日子，也能住得像在家一樣自在。",
+    "points": [
+      {
+        "title": "用心打理的住宿",
+        "body": "我們關注細節，讓您住得舒適自在。"
+      },
+      {
+        "title": "懂旅行的房東",
+        "body": "我們也熱愛旅行，希望與每一位住客分享旅行的喜悅。"
+      },
+      {
+        "title": "安心自在的空間",
+        "body": "希望您在這裡放鬆身心，感受到真誠的歡迎。"
+      }
+    ]
+  },
+  "rooms": {
+    "eyebrow": "Rooms",
+    "title": "不多不少,剛剛好。",
+    "subtitle": "我們的客房緊湊,卻經過細緻安排,配齊了舒適入住所需的基本物件。保持簡單、實用、價格合理,讓您可以盡情享受首爾,而不必為多餘的東西買單。",
+    "viewDetails": "查看詳情",
+    "close": "關閉",
+    "size": "面積",
+    "capacityLabel": "入住人數",
+    "bedsLabel": "床鋪配置",
+    "amenitiesLabel": "設施",
+    "rateLabel": "客房價格",
+    "priceFrom": "From {price} / 晚",
+    "rateRows": {
+      "weekday": "週一–週四",
+      "fri": "週五",
+      "sat": "週六"
+    },
+    "slide": "{current} / {total}",
+    "prev": "上一張",
+    "next": "下一張",
+    "items": [
+      {
+        "slug": "double",
+        "name": "雙人房",
+        "capacity": "2人",
+        "size": "14 m²",
+        "beds": "雙人床 1 張 (1,300 × 2,000 mm)",
+        "desc": "柔軟大床,溫暖燈光,緊湊舒適。",
+        "amenities": [
+          "免費 Wi-Fi",
+          "平板電視",
+          "冷氣",
+          "獨立浴室",
+          "吹風機"
+        ],
+        "priceFrom": "₩80,000",
+        "rates": {
+          "weekday": "₩80,000",
+          "fri": "₩150,000",
+          "sat": "₩170,000"
+        },
+        "images": [
+          "/images/double-1.jpg",
+          "/images/double-2.jpg",
+          "/images/double-3.jpg",
+          "/images/double-4.jpg",
+          "/images/double-5.jpg",
+          "/images/double-6.jpg",
+          "/images/double-7.jpg"
+        ]
+      },
+      {
+        "slug": "twin",
+        "name": "雙床房",
+        "capacity": "2人",
+        "size": "15 m²",
+        "beds": "單人床 2 張 (每張 900 × 2,000 mm)",
+        "desc": "兩張單人床,適合朋友或家人同住。",
+        "amenities": [
+          "免費 Wi-Fi",
+          "平板電視",
+          "冷氣",
+          "獨立浴室",
+          "吹風機"
+        ],
+        "priceFrom": "₩90,000",
+        "rates": {
+          "weekday": "₩90,000",
+          "fri": "₩160,000",
+          "sat": "₩180,000"
+        },
+        "images": [
+          "/images/twin-1.jpg",
+          "/images/twin-2.jpg",
+          "/images/twin-3.jpg",
+          "/images/twin-4.jpg",
+          "/images/twin-5.jpg",
+          "/images/twin-6.jpg"
+        ]
+      }
+    ]
+  },
+  "longStay": {
+    "eyebrow": "Long Stay",
+    "title": "計劃入住10晚以上?",
+    "body": "請直接聯絡我們,我們會盡力為您準備更優的價格與更順暢的長期入住體驗。提交諮詢後,我們會確認空房並傳送專屬付款連結。",
+    "bullets": [
+      "入住10晚以上,免費贈送1晚或免費機場計程車接送",
+      "每3天一次免費客房清潔",
+      "安靜的社區,輕鬆通達首爾各處",
+      "貼心的專屬支援,貫穿整個入住期間"
+    ],
+    "cta": "諮詢長期入住",
+    "note": "將會在新視窗開啟 Google 表單。",
+    "process": {
+      "heading": "Long Stay Reservation Process",
+      "steps": [
+        "提交 Google 表單",
+        "運營方確認可用性",
+        "傳送付款連結",
+        "客人完成付款",
+        "預訂確認"
+      ],
+      "disclaimer": "提交表單並不代表預訂已確認。\n我們會先確認空房情況，若您所需的日期可以預訂，將透過電子郵件向您傳送專屬付款連結。\n只有在付款完成後，預訂才會最終確認。"
+    }
+  },
+  "facilities": {
+    "eyebrow": "Facilities",
+    "title": "把基本的做好。",
+    "items": [
+      {
+        "name": "休息室",
+        "desc": "可放鬆或辦公的共用空間。"
+      },
+      {
+        "name": "洗烘一體機",
+        "desc": "一次迴圈即可洗滌與烘乾。"
+      },
+      {
+        "name": "飲水機",
+        "desc": "隨時提供冷熱水。"
+      },
+      {
+        "name": "微波爐",
+        "desc": "加熱簡餐與夜宵。"
+      },
+      {
+        "name": "免費行李寄存",
+        "desc": "入住前或退房後均可使用。"
+      },
+      {
+        "name": "貼心備品",
+        "desc": "各樓層均備有額外的毛巾與衛生紙。"
+      }
+    ]
+  },
+  "location": {
+    "eyebrow": "Location",
+    "title": "鄰近往十里 — 安靜,卻通達各處。",
+    "body": "ARU STAY 距往十里站步行幾分鐘,這裡是首爾重要的換乘樞紐,可快速抵達各地。",
+    "access": [
+      {
+        "place": "聖水",
+        "time": "5分鐘"
+      },
+      {
+        "place": "東大門",
+        "time": "10分鐘"
+      },
+      {
+        "place": "鍾路 / 光化門",
+        "time": "15分鐘"
+      },
+      {
+        "place": "明洞",
+        "time": "15分鐘"
+      },
+      {
+        "place": "弘大",
+        "time": "25分鐘"
+      }
+    ],
+    "nearby": "周邊有便利店、Olive Young、Daiso 與超市,日常所需一應俱全。",
+    "mapLinks": {
+      "google": "Google 地圖",
+      "naver": "Naver 地圖"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "常見問題。",
+    "items": [
+      {
+        "q": "可以深夜入住嗎?",
+        "a": "可以。從櫃檯關閉的晚上9點起,至次日凌晨3點,您可透過我們的非接觸式入住支援系統辦理入住。請放心 — 我們會確保您順利入住。"
+      },
+      {
+        "q": "長期入住有折扣嗎?",
+        "a": "10晚以上歡迎直接聯絡我們,透過Long Stay表單諮詢,我們會回覆個性化報價。"
+      },
+      {
+        "q": "具體位置在哪裡?",
+        "a": "首爾城東區往十里站步行幾分鐘即到,是連接市內主要區域的交通樞紐,15分鐘內可抵達大部分熱門地點。"
+      },
+      {
+        "q": "直接預訂如何付款?",
+        "a": "確認空房後,我們會透過郵件傳送個人付款連結。日期確認後再付款即可。"
+      },
+      {
+        "q": "支援哪些語言?",
+        "a": "英語、日語、中文、韓語均可。請用您方便的語言與我們聯絡。"
+      },
+      {
+        "q": "免費行李寄存什麼時候可以使用?",
+        "a": "入住前與退房後,均提供免費行李寄存服務。\n\n入住前: 您可將行李寄存在櫃檯,客房清潔完畢、準備就緒後,我們會為您送入客房。\n\n退房後: 行李寄存至櫃檯關閉前1小時。\n週一至週六: 至晚上8點\n週日: 至下午6點"
+      }
+    ]
+  },
+  "guestNotes": {
+    "eyebrow": "Guest Notes",
+    "title": "來自住客的一些話。",
+    "items": [
+      {
+        "quote": "安靜、乾淨,晚到自助登記非常順暢。像首爾的一處安靜小家。",
+        "author": "日本住客"
+      },
+      {
+        "quote": "探索城市的絕佳位置,主人也非常貼心。",
+        "author": "臺灣住客"
+      },
+      {
+        "quote": "我們住了三週,捨不得離開。強烈推薦。",
+        "author": "法國住客"
+      }
+    ]
+  },
+  "booking": {
+    "eyebrow": "Book",
+    "title": "隨時歡迎預訂。",
+    "body": "10晚以上的長期入住,請直接諮詢,我們會回覆空房情況與專屬付款連結。短期入住建議透過各 OTA 合作方預訂。",
+    "longStayCta": "長期入住諮詢",
+    "shortStay": "短期入住預訂渠道",
+    "contact": "聯絡方式",
+    "email": "arustay26@gmail.com",
+    "instagram": "Instagram",
+    "booking": "Booking.com",
+    "agoda": "Agoda",
+    "trip": "Trip.com"
+  },
+  "floating": {
+    "cta": "長期入住諮詢"
+  },
+  "footer": {
+    "tagline": "ARU STAY · Seoul",
+    "rights": "All rights reserved.",
+    "credit": "製作",
+    "privacy": "隱私權政策",
+    "terms": "服務條款",
+    "business": {
+      "heading": "商家資訊",
+      "name": {
+        "label": "商號",
+        "value": "ARU STAY Co., Ltd."
+      },
+      "registration": {
+        "label": "韓國營業登記號碼",
+        "value": "463-81-04002"
+      },
+      "representative": {
+        "label": "代表人",
+        "value": "Sungmin Jang"
+      },
+      "address": {
+        "label": "營業地址",
+        "value": "韓國首爾特別市城東區往十里路22街18號"
+      }
+    }
+  }
+}

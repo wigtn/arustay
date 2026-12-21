@@ -11,8 +11,8 @@ import {
   type Room,
 } from "./stays";
 
-const ogLocales = { en: "en_US", ko: "ko_KR", ja: "ja_JP", zh: "zh_CN" };
-const city = text("Seoul", "서울", "ソウル", "首尔");
+const ogLocales = { en: "en_US", ko: "ko_KR", ja: "ja_JP", zh: "zh_CN", "zh-Hant": "zh_TW" };
+const city = text("Seoul", "서울", "ソウル", "首尔", "首爾");
 
 export function homeSearchCopy(locale: string) {
   return {
@@ -21,12 +21,14 @@ export function homeSearchCopy(locale: string) {
       "아루스테이 | 서울 왕십리 게스트하우스",
       "ARU STAY | ソウル・往十里のゲストハウス",
       "ARU STAY | 首尔往十里旅宿",
+      "ARU STAY | 首爾往十里旅宿",
     ), locale),
     description: value(text(
       "Discover ARU STAY in Seoul. Compare private double and twin rooms near Wangsimni Station, view photos and facilities, and find check-in information.",
       "서울 아루스테이의 지점과 객실을 둘러보세요. 왕십리역 인근 더블룸·트윈룸의 사진과 전용 욕실, 편의시설, 체크인 정보를 확인할 수 있습니다.",
       "ソウルのゲストハウスARU STAY。往十里駅近くのダブル・ツインルーム、専用バスルーム、設備、チェックイン方法をご案内。写真を見ながら宿泊先をご検討ください。",
       "探索首尔ARU STAY旅宿。查看往十里站附近配有独立卫浴的双人房与双床房、客房照片、公共设施及入住指南，为首尔之旅选择合适的住宿。",
+      "探索首爾ARU STAY旅宿。查看往十里站附近配有獨立衛浴的雙人房與雙床房、客房照片、公共設施及入住指南，為首爾之旅選擇合適的住宿。",
     ), locale),
   };
 }
@@ -39,6 +41,7 @@ export function staySearchCopy(stay: Stay, locale: string) {
       "서울 왕십리역 인근 아루스테이 왕십리점입니다. 전용 욕실을 갖춘 더블룸·트윈룸, 무료 와이파이, 셀프 체크인과 성수 방면 교통 정보를 확인하세요.",
       "ソウル・往十里駅近くのARU STAY。専用バスルーム付きのダブル・ツインルーム、無料Wi-Fi、セルフチェックイン、聖水方面へのアクセスをご案内します。",
       "ARU STAY往十里分店位于首尔往十里站附近。查看配有独立卫浴的双人房与双床房、免费Wi-Fi、自助入住说明及前往圣水的交通信息。",
+      "ARU STAY往十里分店位於首爾往十里站附近。查看配有獨立衛浴的雙人房與雙床房、免費Wi-Fi、自助入住說明及前往聖水的交通資訊。",
     ), locale) : value(stay.introduction, locale),
   };
 }
@@ -103,7 +106,7 @@ export function pageMetadata(
   };
 }
 
-const brand = text("ARU STAY", "아루스테이", "ARU STAY", "ARU STAY");
+const brand = text("ARU STAY", "아루스테이", "ARU STAY", "ARU STAY", "ARU STAY");
 const abs = (path: string) => `${SITE_URL}${path}`;
 // Listing URLs without tracking parameters, for sameAs.
 const cleanUrl = (href: string) => {
@@ -138,7 +141,7 @@ export function siteData(locale: string) {
           contactType: "reservations",
           telephone: BUSINESS.telephone,
           email: EMAIL,
-          availableLanguage: ["en", "ko", "ja", "zh"],
+          availableLanguage: ["en", "ko", "ja", "zh", "zh-Hant"],
         },
       },
       {
@@ -180,7 +183,6 @@ function roomNode(stay: Stay, room: Room, locale: string) {
 
 export function lodgingData(stay: Stay, locale: string) {
   if (stay.draft || !stay.address || !stay.coordinates) return null;
-  const c = getCopy(locale);
   const images = [
     ...(stay.image ? [stay.image] : []),
     ...(stay.images ?? []),
@@ -200,7 +202,7 @@ export function lodgingData(stay: Stay, locale: string) {
     description: `${value(stay.introduction, locale)} ${value(stay.transport, locale)}`,
     url: abs(localizedPath(stayPath(stay), locale)),
     image: [...new Set(images)].map((image) => abs(shareImage(image))),
-    email: EMAIL,
+    email: stay.email,
     ...(wangsimni
       ? {
           telephone: BUSINESS.telephone,
@@ -218,7 +220,10 @@ export function lodgingData(stay: Stay, locale: string) {
     ...(stay.maps ? { hasMap: stay.maps.google } : {}),
     checkinTime: stay.checkin,
     checkoutTime: stay.checkout,
-    amenityFeature: stay.facilities.map((key) => feature(c[key])),
+    amenityFeature: stay.facilities
+      // "No elevator" is help offered, not an amenity to declare.
+      .filter((item) => item.id !== "luggageHelp")
+      .map((item) => feature(value(item.name, locale))),
     containsPlace: stay.rooms
       .filter((room) => !room.draft)
       .map((room) => roomNode(stay, room, locale)),

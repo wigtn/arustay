@@ -1,12 +1,14 @@
 import { unstable_cache } from 'next/cache';
 import { createHash } from 'node:crypto';
 import { createSupabaseReadOnlyClient } from '@/lib/supabase/server';
-import type { Locale } from '@/lib/supabase/types';
+import type { Locale as CmsLocale } from '@/lib/supabase/types';
+import type { Locale } from '@/i18n/routing';
 
 import enFallback from '@/content/en.json';
 import koFallback from '@/content/ko.json';
 import jaFallback from '@/content/ja.json';
 import zhFallback from '@/content/zh.json';
+import zhHantFallback from '@/content/zh-Hant.json';
 
 export const SITE_CONTENT_TAG = 'site-content';
 
@@ -17,6 +19,7 @@ const FALLBACK: Record<Locale, Messages> = {
   ko: koFallback as unknown as Messages,
   ja: jaFallback as unknown as Messages,
   zh: zhFallback as unknown as Messages,
+  'zh-Hant': zhHantFallback as unknown as Messages,
 };
 
 function setByPath(target: Messages, dotted: string, value: unknown) {
@@ -47,7 +50,7 @@ type RoomItem = {
 
 async function overlaySupabase(
   messages: Messages,
-  locale: Locale,
+  locale: CmsLocale,
 ): Promise<void> {
   const sb = createSupabaseReadOnlyClient();
 
@@ -190,7 +193,8 @@ async function fetchMessages(locale: Locale): Promise<Messages> {
   // until the admin CMS schema is aligned with the new content structure
   // (new scalar keys + 2-room roster + room.images/beds fields).
   const messages = deepClone(FALLBACK[locale]);
-  if (process.env.NEXT_PUBLIC_ENABLE_CMS_OVERLAY === 'true') {
+  // The CMS tables only accept ko/en/ja/zh, so Traditional Chinese is JSON only.
+  if (process.env.NEXT_PUBLIC_ENABLE_CMS_OVERLAY === 'true' && locale !== 'zh-Hant') {
     try {
       await overlaySupabase(messages, locale);
     } catch (err) {

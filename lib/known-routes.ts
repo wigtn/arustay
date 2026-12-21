@@ -2,7 +2,9 @@ import { routing } from "@/i18n/routing";
 import { getRoom, getStay } from "./stays";
 
 const documents = new Set(["policies", "privacy", "terms"]);
-const locales = new Set<string>(routing.locales);
+const locales = new Map<string, string>(
+  routing.locales.map((locale) => [locale.toLowerCase(), locale]),
+);
 
 /** Splits an optional locale prefix off a pathname. */
 export function splitLocale(pathname: string): {
@@ -10,9 +12,9 @@ export function splitLocale(pathname: string): {
   segments: string[];
 } {
   const segments = pathname.split("/").filter(Boolean);
-  if (segments[0] && locales.has(segments[0])) {
-    return { locale: segments[0], segments: segments.slice(1) };
-  }
+  // Case-insensitive, so /zh-hant reaches next-intl, which fixes the case.
+  const locale = segments[0] && locales.get(segments[0].toLowerCase());
+  if (locale) return { locale, segments: segments.slice(1) };
   return { locale: null, segments };
 }
 

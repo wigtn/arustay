@@ -281,23 +281,19 @@
       "heading": "Business Information",
       "name": {
         "label": "Business Name",
-        "value": "ARU STAY"
+        "value": "ARU STAY Co., Ltd."
       },
       "registration": {
         "label": "Business Registration Number",
-        "value": "848-12-03120"
+        "value": "463-81-04002"
       },
       "representative": {
         "label": "Representative",
-        "value": "Seongmin Jang"
+        "value": "Sungmin Jang"
       },
       "address": {
         "label": "Business Address",
         "value": "18, Wangsimni-ro 22-gil, Seongdong-gu, Seoul, South Korea"
-      },
-      "phone": {
-        "label": "Phone Number",
-        "value": "+82-2-2297-4563"
       }
     }
   }
