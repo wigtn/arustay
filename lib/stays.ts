@@ -318,7 +318,7 @@ export const stays: Stay[] = [
       "準確地址和交通指南將在確認後更新。",
     ),
     checkin: null,
-    checkout: null,
+    checkout: "11:00",
     email: "arustaydongdaemun@gmail.com",
     guestGuideUrl:
       "https://magenta-cornflower-5f2.notion.site/ARU-STAY-Dongdaemun-Guest-Guide-e75704ac609c8255a1a4812efd70a4b6",

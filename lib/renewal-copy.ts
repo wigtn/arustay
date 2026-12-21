@@ -271,11 +271,11 @@ const labels = {
     "入住和退房時間是幾點？",
   ),
   faqTimesAnswer: text(
-    "Please see your location page for check-in details. Standard check-out is 11 AM, or 12 noon when the website booking benefit applies.",
-    "체크인 안내는 선택한 지점 페이지에서 확인하세요. 기본 체크아웃은 오전 11시이며, 공식 예약 혜택 적용 시 낮 12시입니다.",
-    "チェックインの詳細は各宿のページをご覧ください。通常のチェックアウトは午前11時、公式特典適用時は正午12時です。",
-    "入住说明请查看所选分店页面。标准退房时间为上午11点，适用官网礼遇时为中午12点。",
-    "入住說明請查看所選分店頁面。標準退房時間為上午11點，適用官網禮遇時為中午12點。",
+    "Check-in and check-out times are shown on each location page. When the website booking benefit applies, check-out is one hour later than that location's standard time.",
+    "체크인과 체크아웃 시간은 지점별 페이지에서 확인하세요. 공식 예약 혜택이 적용되면 해당 지점의 기본 체크아웃 시간에서 1시간 연장됩니다.",
+    "チェックイン・チェックアウトの時間は各宿のページをご覧ください。公式特典が適用されると、その宿の通常のチェックアウト時間から1時間延長されます。",
+    "入住和退房时间请查看各分店页面。适用官网礼遇时，退房时间在该分店标准时间基础上延后一小时。",
+    "入住和退房時間請查看各分店頁面。適用官網禮遇時，退房時間在該分店標準時間基礎上延後一小時。",
   ),
   faqLate: text(
     "Can I check in late at night?",
